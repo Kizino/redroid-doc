@@ -168,6 +168,9 @@ It's the same way as AOSP building process, but I suggest to use `docker` to bui
 
 Check [android-builder-docker](./android-builder-docker) for details.
 
+To add Google Play, ARM translation and a current Mesa (newer Intel GPUs) to a published image without
+building AOSP, check [image-builder](./image-builder).
+
 ## Troubleshooting
 - How to collect debug blobs
 > `curl -fsSL https://raw.githubusercontent.com/remote-android/redroid-doc/master/debug.sh | sudo bash -s -- [CONTAINER]`

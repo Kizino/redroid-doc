@@ -1,0 +1,23 @@
+# redroid 14 + GApps + Houdini, with Mesa from build.sh replacing the stock Mesa 24.0.8
+# (adds Arrow Lake / newer Intel iGPU support for androidboot.redroid_gpu_mode=host).
+# Built by ../build-image.sh; build context = the Mesa build's out/vendor
+ARG BASE
+FROM ${BASE}
+# ---- 64-bit (vendor/lib64) ----
+# EGL / GLES go where Android's loader looks for ro.hardware.egl=mesa
+COPY lib64/libEGL_mesa.so lib64/libGLESv1_CM_mesa.so lib64/libGLESv2_mesa.so /vendor/lib64/egl/
+# driver, libdrm, GBM (+ the name redroid's gralloc.gbm links against), GBM backend
+COPY lib64/libgallium_dri.so lib64/libdrm.so lib64/libgbm_mesa.so /vendor/lib64/
+COPY lib64/libgbm_mesa.so /vendor/lib64/libgbm.so.1
+COPY lib64/gbm/dri_gbm.so /vendor/lib64/gbm/
+# Vulkan for ro.hardware.vulkan=intel
+COPY lib64/libvulkan_intel.so /vendor/lib64/hw/vulkan.intel.so
+# redroid's gralloc.gbm with the bpp=0 divide-by-zero fixed (patch-gralloc.sh)
+COPY lib64/gralloc.gbm.so /vendor/lib64/hw/gralloc.gbm.so
+# ---- 32-bit (vendor/lib): media.codec (screen video encoder) and 32-bit apps ----
+COPY lib/libEGL_mesa.so lib/libGLESv1_CM_mesa.so lib/libGLESv2_mesa.so /vendor/lib/egl/
+COPY lib/libgallium_dri.so lib/libdrm.so lib/libgbm_mesa.so /vendor/lib/
+COPY lib/libgbm_mesa.so /vendor/lib/libgbm.so.1
+COPY lib/gbm/dri_gbm.so /vendor/lib/gbm/
+COPY lib/libvulkan_intel.so /vendor/lib/hw/vulkan.intel.so
+COPY lib/gralloc.gbm.so /vendor/lib/hw/gralloc.gbm.so
